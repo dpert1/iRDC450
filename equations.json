@@ -125,7 +125,7 @@
     "column": "left",
     "title": "Equation 3: Separation Potential V(x<sub>i</sub>)",
     "equations": [
-      "\\[V(x_i) = (2x_i - 1) \\ln\\left(\\frac{x_i}{1 - x_i}\\right) \\quad \\text{[SWU]}\\]"
+      "\\[V(x_i) = (2x_i - 1) \\ln\\left(\\frac{x_i}{1 - x_i}\\right)\\]"
     ],
     "variables": [
       {
@@ -139,7 +139,7 @@
     ],
     "description": [
       {
-        "p": "The separation potential (also called the value function) quantifies the separative work content of material at a given enrichment level. It appears in the SWU calculation and represents the difficulty of achieving a particular enrichment. The separation potential will need to be found for all three streams (feed, product, and waste) when calculating SWU. V itself is dimensionless; the [SWU] label means it gives separative work per kg of material."
+        "p": "The separation potential (also called the value function) quantifies the separative work content of material at a given enrichment level. It appears in the SWU calculation and represents the difficulty of achieving a particular enrichment. The separation potential will need to be found for all three streams (feed, product, and waste) when calculating SWU. V itself is dimensionless; multiplied by a mass in kg (as in Equation 1) it gives separative work in kg-SWU."
       }
     ]
   },
@@ -148,7 +148,7 @@
     "column": "left",
     "title": "Equation 4: Number of Stages in Cascade",
     "equations": [
-      "\\[N = \\frac{2}{\\ln \\alpha} \\ln\\left(\\frac{x_p(1 - x_w)}{x_w(1 - x_p)}\\right) - 1\\]"
+      "\\[N = \\frac{2}{\\ln \\alpha} \\ln\\left[\\frac{x_p(1 - x_w)}{x_w(1 - x_p)}\\right] - 1\\]"
     ],
     "variables": [
       {
@@ -175,9 +175,9 @@
     ]
   },
   {
-    "id": "prc-5",
+    "id": "prc-5-1",
     "column": "left",
-    "title": "Equation 5: Gaseous Diffusion Separation Factor",
+    "title": "Equation 5-1: Gaseous Diffusion Separation Factor",
     "equations": [
       "\\[\\alpha = \\sqrt{\\frac{m_H}{m_L}}\\]"
     ],
@@ -202,11 +202,11 @@
     ]
   },
   {
-    "id": "prc-6",
+    "id": "prc-5-2",
     "column": "left",
-    "title": "Equation 6: Centrifuge Separation Factor",
+    "title": "Equation 5-2: Centrifuge Separation Factor",
     "equations": [
-      "\\[\\alpha = \\exp\\left(\\frac{(m_H - m_L) \\omega^2 r^2}{2R_UT}\\right)\\]"
+      "\\[\\alpha = \\exp\\left[\\frac{(m_H - m_L) \\omega^2 r^2}{2R_UT}\\right]\\]"
     ],
     "variables": [
       {
@@ -245,9 +245,159 @@
     ]
   },
   {
-    "id": "prc-7",
+    "id": "prc-6",
     "column": "left",
-    "title": "Equation 7: Multiplication Factor",
+    "title": "Equation 6: Critical Radius (Bare Sphere)",
+    "equations": [
+      "\\[R_C = \\pi\\sqrt{\\frac{D}{\\nu\\Sigma_f - \\Sigma_a}} - 0.71\\,\\lambda_{tr}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(R_C\\)",
+        "def": "Critical radius of a bare sphere [cm]"
+      },
+      {
+        "sym": "\\(D\\)",
+        "def": "Diffusion coefficient [cm] (Equation 7-2)"
+      },
+      {
+        "sym": "\\(\\nu\\Sigma_f\\)",
+        "def": "Macroscopic production cross section [cm<sup>-1</sup>]"
+      },
+      {
+        "sym": "\\(\\Sigma_a\\)",
+        "def": "Macroscopic absorption cross section, fission plus capture [cm<sup>-1</sup>]"
+      },
+      {
+        "sym": "\\(\\lambda_{tr}\\)",
+        "def": "Transport mean free path, \\(1/\\Sigma_{tr}\\) [cm]"
+      }
+    ],
+    "description": [
+      {
+        "p": "One-group diffusion theory result for a bare (untamped) sphere of fissile material. The square-root term is the radius at which the neutron flux would extrapolate to zero; subtracting the extrapolation distance, 0.71\\(\\lambda_{tr}\\), gives the physical radius."
+      },
+      {
+        "p": "The cross section table already lists the production cross section \\(\\nu\\sigma_f\\), so do not multiply it by \\(\\nu\\) again. A real (positive) answer requires \\(\\nu\\Sigma_f > \\Sigma_a\\), i.e. \\(k_\\infty > 1\\)."
+      }
+    ]
+  },
+  {
+    "id": "prc-7-1",
+    "column": "left",
+    "title": "Equation 7-1: Critical Mass",
+    "equations": [
+      "\\[M_C = \\frac{4}{3}\\pi R_C^3\\rho\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(M_C\\)",
+        "def": "Critical mass [g]"
+      },
+      {
+        "sym": "\\(R_C\\)",
+        "def": "Critical radius [cm] (Equation 6)"
+      },
+      {
+        "sym": "\\(\\rho\\)",
+        "def": "Density of the fissile material [g/cm<sup>3</sup>]"
+      }
+    ],
+    "description": [
+      {
+        "p": "The critical mass is the mass of a sphere of the critical radius at the given density. Because \\(R_C\\) shrinks as the material is compressed, the critical mass falls roughly as \\(1/\\rho^2\\), which is the reason implosion designs compress the core."
+      }
+    ]
+  },
+  {
+    "id": "prc-7-2",
+    "column": "left",
+    "title": "Equation 7-2: Diffusion Coefficient",
+    "equations": [
+      "\\[D = \\frac{\\lambda_{tr}}{3} = \\frac{1}{3\\Sigma_{tr}}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(D\\)",
+        "def": "Diffusion coefficient [cm]"
+      },
+      {
+        "sym": "\\(\\lambda_{tr}\\)",
+        "def": "Transport mean free path [cm]"
+      },
+      {
+        "sym": "\\(\\Sigma_{tr}\\)",
+        "def": "Macroscopic transport cross section, \\(n\\sigma_{tr}\\) [cm<sup>-1</sup>]"
+      }
+    ],
+    "description": [
+      {
+        "p": "The diffusion coefficient describes how far neutrons spread through the material before they are absorbed. Find \\(\\Sigma_{tr}\\) from the transport cross section \\(\\sigma_{tr}\\) in the table with Equation 8."
+      }
+    ]
+  },
+  {
+    "id": "prc-8-1",
+    "column": "left",
+    "title": "Equation 8-1: Number Density",
+    "equations": [
+      "\\[n = \\frac{\\rho N_A}{M}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(n\\)",
+        "def": "Number density [atoms/cm<sup>3</sup>]"
+      },
+      {
+        "sym": "\\(\\rho\\)",
+        "def": "Mass density [g/cm<sup>3</sup>]"
+      },
+      {
+        "sym": "\\(N_A\\)",
+        "def": "Avogadro's number [atoms/mol]"
+      },
+      {
+        "sym": "\\(M\\)",
+        "def": "Atomic or molecular mass [g/mol]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Calculation of number density from mass density and atomic mass. In NE450, use integer atomic masses (e.g., 239 g/mol for Pu-239)."
+      }
+    ]
+  },
+  {
+    "id": "prc-8-2",
+    "column": "left",
+    "title": "Equation 8-2: Macroscopic Cross Section",
+    "equations": [
+      "\\[\\Sigma = n\\sigma\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(\\Sigma\\)",
+        "def": "Macroscopic cross section [cm<sup>-1</sup>]"
+      },
+      {
+        "sym": "\\(n\\)",
+        "def": "Number density [atoms/cm<sup>3</sup>]"
+      },
+      {
+        "sym": "\\(\\sigma\\)",
+        "def": "Microscopic cross section [cm<sup>2</sup>]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Calculation of a macroscopic cross section from number density and microscopic cross section. Any reaction type works the same way (\\(\\Sigma_f = n\\sigma_f\\), \\(\\Sigma_a = n\\sigma_a\\), \\(\\Sigma_{tr} = n\\sigma_{tr}\\)). 1 barn = 10<sup>-24</sup> cm<sup>2</sup>."
+      }
+    ]
+  },
+  {
+    "id": "prc-9",
+    "column": "left",
+    "title": "Equation 9: Multiplication Factor",
     "equations": [
       "\\[k_\\infty = \\nu \\frac{\\Sigma_f}{\\Sigma_a} = \\nu \\frac{\\sigma_f}{\\sigma_a}\\]",
       "\\[k = k_\\infty L\\]"
@@ -296,16 +446,16 @@
     ]
   },
   {
-    "id": "prc-8",
+    "id": "prc-10",
     "column": "left",
-    "title": "Equation 8: Neutron Lifetime",
+    "title": "Equation 10: Neutron Lifetime",
     "equations": [
-      "\\[l_\\infty = \\frac{\\lambda_a}{v} = \\frac{1}{\\Sigma_a v}\\]",
-      "\\[l = l_\\infty L\\]"
+      "\\[\\ell_\\infty = \\frac{\\lambda_a}{v} = \\frac{1}{\\Sigma_a v}\\]",
+      "\\[\\ell = \\ell_\\infty L\\]"
     ],
     "variables": [
       {
-        "sym": "\\(l_\\infty\\)",
+        "sym": "\\(\\ell_\\infty\\)",
         "def": "Infinite medium neutron lifetime [s]"
       },
       {
@@ -321,7 +471,7 @@
         "def": "Macroscopic absorption cross section [cm<sup>-1</sup>]"
       },
       {
-        "sym": "\\(l\\)",
+        "sym": "\\(\\ell\\)",
         "def": "Effective neutron lifetime [s]"
       },
       {
@@ -336,11 +486,11 @@
     ]
   },
   {
-    "id": "prc-9",
+    "id": "prc-11",
     "column": "left",
-    "title": "Equation 9: Multiplication Rate (Bomb Alpha)",
+    "title": "Equation 11: Multiplication Rate (Bomb Alpha)",
     "equations": [
-      "\\[\\alpha = \\frac{k - 1}{l}\\]"
+      "\\[\\alpha = \\frac{k - 1}{\\ell}\\]"
     ],
     "variables": [
       {
@@ -352,7 +502,7 @@
         "def": "Effective multiplication factor [-]"
       },
       {
-        "sym": "\\(l\\)",
+        "sym": "\\(\\ell\\)",
         "def": "Effective neutron lifetime [s]"
       }
     ],
@@ -361,14 +511,14 @@
         "p": "The multiplication rate (also called bomb alpha) determines the exponential rate of change of neutron population in a fissioning weapon core. Positive values indicate a supercritical state with increasing neutron population, whereas negative values indicate a subcritical state with decreasing neutron population."
       },
       {
-        "p": "This \\(\\alpha\\) is a rate, not the separation factor \\(\\alpha\\) of Equations 4-6."
+        "p": "This \\(\\alpha\\) is a rate, not the separation factor \\(\\alpha\\) of Equations 4 and 5."
       }
     ]
   },
   {
-    "id": "prc-10-1",
+    "id": "prc-12-1",
     "column": "left",
-    "title": "Equation 10-1: Neutron Population",
+    "title": "Equation 12-1: Neutron Population",
     "equations": [
       "\\[N(t) = N_0 e^{\\alpha t}\\]"
     ],
@@ -397,16 +547,16 @@
     ]
   },
   {
-    "id": "prc-10-2",
+    "id": "prc-12-2",
     "column": "left",
-    "title": "Equation 10-2: Energy Yield",
+    "title": "Equation 12-2: Energy Yield",
     "equations": [
       "\\[Y(t) = \\frac{\\Sigma_f v Q N_0}{\\alpha} \\left(e^{\\alpha t} - 1\\right)\\]"
     ],
     "variables": [
       {
         "sym": "\\(Y(t)\\)",
-        "def": "Energy yield at time t [MeV or kt]"
+        "def": "Energy yield at time t [MeV or kT]"
       },
       {
         "sym": "\\(\\Sigma_f\\)",
@@ -418,7 +568,7 @@
       },
       {
         "sym": "\\(Q\\)",
-        "def": "Energy per fission [MeV or kt]"
+        "def": "Energy per fission [MeV or kT]"
       },
       {
         "sym": "\\(N_0\\)",
@@ -440,11 +590,49 @@
     ]
   },
   {
-    "id": "prc-11",
+    "id": "prc-13",
     "column": "left",
-    "title": "Equation 11: Expansion Velocity",
+    "title": "Equation 13: Plutonium Non-Leakage Factor",
     "equations": [
-      "\\[\\frac{Y}{3} = \\frac{1}{2} M (u_2)^2\\]"
+      "\\[L_{Pu} = 0.43\\, m^{-0.15} \\ln C + 0.14 \\ln m \\qquad C = \\frac{\\rho}{\\rho_0} \\quad (m \\text{ in kg})\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(L_{Pu}\\)",
+        "def": "Non-leakage factor for a fissioning plutonium sphere [-]"
+      },
+      {
+        "sym": "\\(m\\)",
+        "def": "Mass of plutonium fuel [kg]"
+      },
+      {
+        "sym": "\\(C\\)",
+        "def": "Compression ratio relative to nominal plutonium density [-]"
+      },
+      {
+        "sym": "\\(\\rho\\)",
+        "def": "Compressed density [g/cm<sup>3</sup>]"
+      },
+      {
+        "sym": "\\(\\rho_0\\)",
+        "def": "Nominal plutonium density, 19.85 [g/cm<sup>3</sup>]"
+      }
+    ],
+    "description": [
+      {
+        "p": "This equation is an approximation for the non-leakage factor of a fissioning sphere of plutonium, based on data from Bridgman. It is ONLY a valid approximation for plutonium."
+      },
+      {
+        "p": "Because this is a curve fit, only use it within the range of masses and compressions covered by the source data. Outside that range it gives non-physical results: for example, at \\(C = 1\\) it goes negative for \\(m < 1\\) kg because \\(\\ln m < 0\\)."
+      }
+    ]
+  },
+  {
+    "id": "prc-14-1",
+    "column": "left",
+    "title": "Equation 14-1: Expansion Velocity",
+    "equations": [
+      "\\[\\left(\\frac{Y}{3}\\right) = \\frac{1}{2} M (u_2)^2\\]"
     ],
     "variables": [
       {
@@ -467,11 +655,41 @@
     ]
   },
   {
-    "id": "prc-12",
+    "id": "prc-14-2",
     "column": "left",
-    "title": "Equation 12: Compressed Cross Section",
+    "title": "Equation 14-2: Probability of Preinitiation",
     "equations": [
-      "\\[\\Sigma = \\Sigma_0 \\left(\\frac{\\rho}{\\rho_0}\\right) \\left(1 - B_F + 2B_F \\frac{\\sigma_{ff}}{\\sigma_{fuel}}\\right)\\]"
+      "\\[P_{pre} \\approx 1 - e^{-S\\tau}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(P_{pre}\\)",
+        "def": "Probability that a stray neutron starts the chain reaction early [-]"
+      },
+      {
+        "sym": "\\(S\\)",
+        "def": "Neutron source rate in the assembly, mostly spontaneous fission [neutrons/s]"
+      },
+      {
+        "sym": "\\(\\tau\\)",
+        "def": "Time the assembly spends supercritical before the intended initiation [s]; not the time period \\(\\tau\\) of Equation 1"
+      }
+    ],
+    "description": [
+      {
+        "p": "Background neutrons arrive at random, so the chance that none arrives during the vulnerable time \\(\\tau\\) is \\(e^{-S\\tau}\\). A neutron that does arrive early starts the chain reaction before the core reaches its full supercriticality, and the weapon fizzles (reduced yield)."
+      },
+      {
+        "p": "For small \\(S\\tau\\), \\(P_{pre} \\approx S\\tau\\). Plutonium has a high spontaneous fission rate (mainly from Pu-240), which is why it needs fast implosion assembly rather than a slower gun-type design."
+      }
+    ]
+  },
+  {
+    "id": "prc-15",
+    "column": "left",
+    "title": "Equation 15: Compressed Cross Section",
+    "equations": [
+      "\\[\\Sigma = \\Sigma_0 \\frac{\\rho}{\\rho_0} \\left[1 - B_F + 2B_F \\frac{\\sigma_{ff}}{\\sigma_{fuel}}\\right]\\]"
     ],
     "variables": [
       {
@@ -510,54 +728,66 @@
     ]
   },
   {
-    "id": "prc-13",
+    "id": "prc-16",
     "column": "left",
-    "title": "Equation 13: Plutonium Non-Leakage Factor",
+    "title": "Equation 16: Fusion Ignition Energy",
     "equations": [
-      "\\[L_{Pu} = 0.43\\, m^{-0.15} \\ln C + 0.14 \\ln m \\qquad C = \\frac{\\rho}{\\rho_0}\\]"
+      "\\[U = \\left(n(1+Z)\\frac{3}{2}kT\\right)V + \\left(\\frac{4\\sigma_{sb}}{c}T^4\\right)V\\]"
     ],
     "variables": [
       {
-        "sym": "\\(L_{Pu}\\)",
-        "def": "Non-leakage factor for a fissioning plutonium sphere [-]"
+        "sym": "\\(U\\)",
+        "def": "Energy needed to heat the fuel to temperature T [J]"
       },
       {
-        "sym": "\\(m\\)",
-        "def": "Mass of plutonium fuel [kg]"
+        "sym": "\\(n\\)",
+        "def": "Ion (nucleus) number density [ions/m<sup>3</sup>]"
       },
       {
-        "sym": "\\(C\\)",
-        "def": "Compression ratio relative to nominal plutonium density [-]"
+        "sym": "\\(Z\\)",
+        "def": "Atomic number, the number of electrons per ion [-]"
       },
       {
-        "sym": "\\(\\rho\\)",
-        "def": "Compressed density [g/cm<sup>3</sup>]"
+        "sym": "\\(k\\)",
+        "def": "Boltzmann constant [J/K]"
       },
       {
-        "sym": "\\(\\rho_0\\)",
-        "def": "Nominal plutonium density, 19.85 [g/cm<sup>3</sup>]"
+        "sym": "\\(T\\)",
+        "def": "Temperature [K]"
+      },
+      {
+        "sym": "\\(V\\)",
+        "def": "Volume of fuel [m<sup>3</sup>]"
+      },
+      {
+        "sym": "\\(\\sigma_{sb}\\)",
+        "def": "Stefan-Boltzmann constant [J/(K<sup>4</sup>&middot;m<sup>2</sup>&middot;s)]"
+      },
+      {
+        "sym": "\\(c\\)",
+        "def": "Speed of light [m/s]"
       }
     ],
     "description": [
       {
-        "p": "This equation is an approximation for the non-leakage factor of a fissioning sphere of plutonium, based on data from Bridgman. It is ONLY a valid approximation for plutonium."
+        "p": "The first term is the thermal energy of the plasma: each ion brings Z electrons, so there are \\(n(1+Z)\\) particles per unit volume, each carrying \\(\\tfrac{3}{2}kT\\). The second term is the energy stored in the equilibrium radiation field, which grows as \\(T^4\\)."
       },
       {
-        "p": "Because this is a curve fit, only use it within the range of masses and compressions covered by the source data. Outside that range it gives non-physical results: for example, at \\(C = 1\\) it goes negative for \\(m < 1\\) kg because \\(\\ln m < 0\\)."
+        "p": "For a fixed mass of fuel, compression shrinks V, which leaves the particle term unchanged but reduces the radiation term. Use SI units with the constants on the card; 1 keV = 1.1605 &times; 10<sup>7</sup> K."
       }
     ]
   },
   {
-    "id": "prc-14",
+    "id": "prc-17-1",
     "column": "left",
-    "title": "Equation 14: Fusion Yield",
+    "title": "Equation 17-1: Fusion Yield",
     "equations": [
       "\\[Y = N_{reac}Q\\]"
     ],
     "variables": [
       {
         "sym": "\\(Y\\)",
-        "def": "Total energy yield [kt or MeV]"
+        "def": "Total energy yield [kT or MeV]"
       },
       {
         "sym": "\\(N_{reac}\\)",
@@ -565,7 +795,7 @@
       },
       {
         "sym": "\\(Q\\)",
-        "def": "Energy per fusion reaction [kt or MeV]"
+        "def": "Energy per fusion reaction [kT or MeV]"
       }
     ],
     "description": [
@@ -573,14 +803,14 @@
         "p": "The total energy released from fusion is simply the number of reactions multiplied by the energy released per reaction."
       },
       {
-        "p": "\\(Q_{DD} = 9.96\\) MeV (footnote to the thermonuclear reactions table) is an effective Q-value for D-D burning. It assumes the two D-D branches occur equally often and that the tritium from \\(D + D \\rightarrow T + H\\) also burns with deuterium, while the \\(^3\\text{He}\\) from \\(D + D \\rightarrow {}^3\\text{He} + n\\) does not: 4.03 + 3.27 + 17.6 = 24.9 MeV from 5 deuterons, or 4.98 MeV per deuteron. \\(Q_{DD}\\) is that per-deuteron average multiplied by 2, i.e. the energy per D-D reaction when the tritium burn is included."
+        "p": "\\(Q_{DD} = 9.96\\) MeV (footnote to the thermonuclear reactions table) is an effective Q-value for D-D burning. It assumes the two D-D branches occur equally often and that the tritium from \\(D + D \\rightarrow T + H\\) also burns with deuterium, while the \\(^3\\text{He}\\) from \\(D + D \\rightarrow {}^3\\text{He} + n\\) does not: 4.03 + 3.27 + 17.59 = 24.9 MeV from 5 deuterons, or 4.98 MeV per deuteron. \\(Q_{DD}\\) is that per-deuteron average multiplied by 2, i.e. the energy per D-D reaction when the tritium burn is included."
       }
     ]
   },
   {
-    "id": "prc-15",
+    "id": "prc-17-2",
     "column": "left",
-    "title": "Equation 15: Fusion Yield in a Sphere",
+    "title": "Equation 17-2: Fusion Yield in a Sphere",
     "equations": [
       "\\[Y = \\frac{4}{3} \\pi r^3 n_{tar} Q\\]"
     ],
@@ -609,11 +839,11 @@
     ]
   },
   {
-    "id": "prc-16-1",
+    "id": "prc-18",
     "column": "left",
-    "title": "Equation 16-1: Fusion Reaction Rate Density",
+    "title": "Equation 18: Fusion Reaction Rate Density",
     "equations": [
-      "\\[\\hat{R}\\ = (\\overline{\\sigma v}) n_{tar} n_{bomb}\\]"
+      "\\[\\hat{R} = (\\overline{\\sigma v})\\, n_{tar} n_{bomb}\\]"
     ],
     "variables": [
       {
@@ -635,52 +865,76 @@
     ],
     "description": [
       {
-        "p": "Reaction rate density for fusion between two different species (e.g., D-T)."
+        "p": "Reaction rate density for fusion between a target species and a different bombarding species (e.g., D-T), each with its own number density."
       },
       {
-        "p": "Note: for like-species fusion (D-D), every deuteron can act as either target or bombarder, and each pair may only be counted once, so the rate is \\(\\hat{R} = \\tfrac{1}{2}(\\overline{\\sigma v}) n_D^2\\). If you follow Equation 16-2 and split the deuterium into equal target and bombarding halves (\\(n_{tar} = n_{bomb} = n_D/2\\)), this is the same as multiplying Equation 16-1 by 2:"
-      },
-      {
-        "eq": "\\[\\hat{R} = \\tfrac{1}{2}(\\overline{\\sigma v}) n_D^2 = 2(\\overline{\\sigma v}) n_{tar} n_{bomb}\\]"
-      },
-      {
-        "p": "Use one form or the other. Setting \\(n_{tar} = n_{bomb} = n_D\\) and also applying the factor of 2 overcounts the rate by a factor of 4."
+        "p": "For a 1:1 mixture of two species, or for like-species fusion such as D-D, use the forms in Equation 19 instead, which already account for how the nuclei pair up."
       }
     ]
   },
   {
-    "id": "prc-16-2",
+    "id": "prc-19-1",
     "column": "left",
-    "title": "Equation 16-2: Fusion Particle Number Density",
+    "title": "Equation 19-1: Reaction Rate Density, 1:1 Mixture",
     "equations": [
-      "\\[n_{tar} = n_{bomb} = \\frac{n_{tot}}{2}\\]"
+      "\\[\\hat{R}_{1:1} = \\frac{1}{4}(\\overline{\\sigma v})\\, n_{tot}^2\\]"
     ],
     "variables": [
       {
-        "sym": "\\(n_{tar}\\)",
-        "def": "Number density of target particles [particles/cm<sup>3</sup>]"
+        "sym": "\\(\\hat{R}_{1:1}\\)",
+        "def": "Reaction rate density [reactions/(cm<sup>3</sup>&middot;s)]"
       },
       {
-        "sym": "\\(n_{bomb}\\)",
-        "def": "Number density of bombarding particles [particles/cm<sup>3</sup>]"
+        "sym": "\\((\\overline{\\sigma v})\\)",
+        "def": "Reactivity [cm<sup>3</sup>/s] (Equations 20 and 21)"
       },
       {
         "sym": "\\(n_{tot}\\)",
-        "def": "Total particle number density [particles/cm<sup>3</sup>]"
+        "def": "Total number density of fuel nuclei, both species together [nuclei/cm<sup>3</sup>]"
       }
     ],
     "description": [
       {
-        "p": "If the bombarding and target nuclei are in equal ratio, such as D-D reactions or balanced D-T reactions, each species has equal number density at half the total number density. For D-D, remember the factor of 2 in Equation 16-1 when using these halves."
+        "p": "For an equal mixture of two different species (e.g., 50/50 D-T), each species has half the total density, \\(n_{tar} = n_{bomb} = n_{tot}/2\\). Substituting into Equation 18 gives the factor of 1/4."
       }
     ]
   },
   {
-    "id": "prc-17",
+    "id": "prc-19-2",
     "column": "left",
-    "title": "Equation 17: D-D Fusion Reactivity",
+    "title": "Equation 19-2: Reaction Rate Density, Same Species",
     "equations": [
-      "\\[(\\overline{\\sigma v})_{DD} = 2.33 \\times 10^{-14} E^{-2/3} e^{-18.76 E^{-1/3}}\\]"
+      "\\[\\hat{R}_{same} = \\frac{1}{2}(\\overline{\\sigma v})\\, n_{tot}^2\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(\\hat{R}_{same}\\)",
+        "def": "Reaction rate density [reactions/(cm<sup>3</sup>&middot;s)]"
+      },
+      {
+        "sym": "\\((\\overline{\\sigma v})\\)",
+        "def": "Reactivity [cm<sup>3</sup>/s] (Equation 20 for D-D)"
+      },
+      {
+        "sym": "\\(n_{tot}\\)",
+        "def": "Number density of the fuel nuclei [nuclei/cm<sup>3</sup>]"
+      }
+    ],
+    "description": [
+      {
+        "p": "For like-species fusion (e.g., D-D), every nucleus can act as either target or bombarder, and each pair may only be counted once, so the number of pairs per volume is \\(n_{tot}^2/2\\)."
+      },
+      {
+        "p": "Do not use Equation 18 directly: with \\(n_{tar} = n_{bomb} = n_{tot}\\) it overcounts by a factor of 2, and with \\(n_{tar} = n_{bomb} = n_{tot}/2\\) it undercounts by a factor of 2."
+      }
+    ]
+  },
+  {
+    "id": "prc-20",
+    "column": "left",
+    "title": "Equation 20: D-D Fusion Reactivity",
+    "equations": [
+      "\\[(\\overline{\\sigma v})_{DD} = 2.33 \\times 10^{-14} E^{-2/3} e^{-18.76 E^{-1/3}} \\quad \\left[\\text{cm}^3/\\text{s}\\right]\\]"
     ],
     "variables": [
       {
@@ -699,11 +953,11 @@
     ]
   },
   {
-    "id": "prc-18",
+    "id": "prc-21",
     "column": "left",
-    "title": "Equation 18: D-T Fusion Reactivity",
+    "title": "Equation 21: D-T Fusion Reactivity",
     "equations": [
-      "\\[(\\overline{\\sigma v})_{DT} = 3.68 \\times 10^{-12} E^{-2/3} e^{-19.94 E^{-1/3}}\\]"
+      "\\[(\\overline{\\sigma v})_{DT} = 3.68 \\times 10^{-12} E^{-2/3} e^{-19.94 E^{-1/3}} \\quad \\left[\\text{cm}^3/\\text{s}\\right]\\]"
     ],
     "variables": [
       {
@@ -722,52 +976,9 @@
     ]
   },
   {
-    "id": "prc-19",
+    "id": "prc-22-1",
     "column": "right",
-    "title": "Equation 19: X-Ray Spectrum",
-    "equations": [
-      "\\[S_x(h\\nu) = Y_{ST} P(h\\nu, T_{ST}) + Y_{RR} P(h\\nu, T_{RR})\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(S_x(h\\nu)\\)",
-        "def": "Total x-ray spectrum per photon energy [J/keV]"
-      },
-      {
-        "sym": "\\(Y_{ST}\\)",
-        "def": "Shine through x-ray yield [J]"
-      },
-      {
-        "sym": "\\(Y_{RR}\\)",
-        "def": "Case re-radiation x-ray yield [J]"
-      },
-      {
-        "sym": "\\(P(h\\nu, T)\\)",
-        "def": "Normalized Planckian spectrum at temperature T [1/keV]"
-      },
-      {
-        "sym": "\\(h\\nu\\)",
-        "def": "Photon energy [keV]"
-      },
-      {
-        "sym": "\\(T_{ST}\\)",
-        "def": "Shine through temperature [K]"
-      },
-      {
-        "sym": "\\(T_{RR}\\)",
-        "def": "Case re-radiation temperature [K]"
-      }
-    ],
-    "description": [
-      {
-        "p": "The total X-ray spectrum from a nuclear explosion is a combination of the shine through and case re-radiation x-ray components. They are found by multiplying the yield of each component by its respective Planckian spectrum."
-      }
-    ]
-  },
-  {
-    "id": "prc-20-1",
-    "column": "right",
-    "title": "Equation 20-1: X-Ray Fluence In A Vacuum",
+    "title": "Equation 22-1: X-Ray Fluence In A Vacuum",
     "equations": [
       "\\[F(r) = \\frac{Y_x}{4\\pi r^2}\\]"
     ],
@@ -792,9 +1003,9 @@
     ]
   },
   {
-    "id": "prc-20-2",
+    "id": "prc-22-2",
     "column": "right",
-    "title": "Equation 20-2: X-Ray Yield",
+    "title": "Equation 22-2: X-Ray Yield",
     "equations": [
       "\\[Y_x = 0.7Y\\]"
     ],
@@ -815,11 +1026,11 @@
     ]
   },
   {
-    "id": "prc-21",
+    "id": "prc-23",
     "column": "right",
-    "title": "Equation 21: Planck Group Integral",
+    "title": "Equation 23: Planck Group Integral",
     "equations": [
-      "\\[P_g = \\int_{h\\nu_{g-1}}^{h\\nu_g} \\frac{15}{(\\pi k T)^4} \\frac{(h\\nu)^3}{\\exp\\left(\\frac{h\\nu}{kT}\\right) - 1} d(h\\nu)\\]"
+      "\\[P_g = \\int_{h\\nu_{g-1}}^{h\\nu_g} \\frac{15}{(\\pi k T)^4} \\left[\\frac{(h\\nu)^3}{\\exp\\left(\\frac{h\\nu}{kT}\\right) - 1}\\right] d(h\\nu)\\]"
     ],
     "variables": [
       {
@@ -854,9 +1065,9 @@
     ]
   },
   {
-    "id": "prc-22",
+    "id": "prc-24",
     "column": "right",
-    "title": "Equation 22: Energy Deposition",
+    "title": "Equation 24: Energy Deposition",
     "equations": [
       "\\[E_{dep}(x) = \\sum_{g=1}^{G} \\left[P_g F_0 e^{-\\mu_g x} \\left(\\frac{\\mu_a}{\\rho}\\right)_g\\right]\\]"
     ],
@@ -897,9 +1108,9 @@
     ]
   },
   {
-    "id": "prc-23",
+    "id": "prc-25",
     "column": "right",
-    "title": "Equation 23: Pressure from Energy Deposition",
+    "title": "Equation 25: Pressure from Energy Deposition",
     "equations": [
       "\\[p(x) = E_{dep}(x) \\rho_0\\]"
     ],
@@ -927,50 +1138,112 @@
     ]
   },
   {
-    "id": "prc-24",
+    "id": "prc-26-1",
     "column": "right",
-    "title": "Equation 24: Fireball Sizes",
+    "title": "Equation 26-1: Fireball Radius at Thermal Minimum",
     "equations": [
-      "\\[R \\approx 90 W^{0.4}\\]",
-      "\\[R \\approx 110 W^{0.4}\\]",
-      "\\[R \\approx 145 W^{0.4}\\]",
-      "\\[H \\approx 180 W^{0.4}\\]"
+      "\\[R_{tm} \\approx 90 W^{0.4} \\quad \\text{[ft]}\\]"
     ],
     "variables": [
       {
-        "sym": "\\(R\\)",
-        "def": "Fireball radius [ft]"
-      },
-      {
-        "sym": "\\(H\\)",
-        "def": "Max burst height for local fallout [ft]"
+        "sym": "\\(R_{tm}\\)",
+        "def": "Fireball radius at the thermal minimum [ft]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
       {
-        "p": "Empirical scaling laws for fireball dimensions. The first gives the radius at the thermal minimum; the second and third give the radius at breakaway for an air burst and for a contact surface burst (these two differ by burst geometry, not by time). The fourth gives the maximum burst height at which local fallout will be produced."
+        "p": "Empirical scaling for the fireball radius at the first thermal minimum, when the hot, opaque shocked air at the front of the fireball hides the hotter interior and the radiated power briefly drops."
       }
     ]
   },
   {
-    "id": "prc-25-1",
+    "id": "prc-26-2",
     "column": "right",
-    "title": "Equation 25-1: Max Thermal Power under 15,000 ft",
+    "title": "Equation 26-2: Max Fireball Radius, Air Burst",
     "equations": [
-      "\\[P_{max} \\approx 3.18 W^{0.56} \\quad \\text{[kt/s]}\\]"
+      "\\[R_{air} \\approx 110 W^{0.4} \\quad \\text{[ft]}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(R_{air}\\)",
+        "def": "Maximum fireball radius for an air burst [ft]"
+      },
+      {
+        "sym": "\\(W\\)",
+        "def": "Weapon yield [kT]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Empirical scaling for the largest radius the luminous fireball reaches in an air burst. Compare it with the height of burst to tell whether the fireball touches the ground."
+      }
+    ]
+  },
+  {
+    "id": "prc-27-1",
+    "column": "right",
+    "title": "Equation 27-1: Max Fireball Radius, Contact Surface Burst",
+    "equations": [
+      "\\[R_{CSB} \\approx 145 W^{0.4} \\quad \\text{[ft]}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(R_{CSB}\\)",
+        "def": "Maximum fireball radius for a contact surface burst [ft]"
+      },
+      {
+        "sym": "\\(W\\)",
+        "def": "Weapon yield [kT]"
+      }
+    ],
+    "description": [
+      {
+        "p": "In a contact surface burst the fireball is a hemisphere, so the same energy fills half the volume. That makes it behave like an air burst of twice the yield: \\(110 \\times 2^{0.4} \\approx 145\\)."
+      }
+    ]
+  },
+  {
+    "id": "prc-27-2",
+    "column": "right",
+    "title": "Equation 27-2: Max Burst Height for Local Fallout",
+    "equations": [
+      "\\[h_{LF} \\approx 180 W^{0.4} \\quad \\text{[ft]}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(h_{LF}\\)",
+        "def": "Maximum height of burst that produces significant local fallout [ft]"
+      },
+      {
+        "sym": "\\(W\\)",
+        "def": "Weapon yield [kT]"
+      }
+    ],
+    "description": [
+      {
+        "p": "If the height of burst is above \\(h_{LF}\\), the fireball does not draw large amounts of surface material into the cloud, and local fallout is not significant."
+      }
+    ]
+  },
+  {
+    "id": "prc-28-1",
+    "column": "right",
+    "title": "Equation 28-1: Max Thermal Power under 15,000 ft",
+    "equations": [
+      "\\[P_{max} \\approx 3.18 W^{0.56} \\quad \\text{[kT/s]}\\]"
     ],
     "variables": [
       {
         "sym": "\\(P_{max}\\)",
-        "def": "Maximum thermal power [kt/s]"
+        "def": "Maximum thermal power [kT/s]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
@@ -980,9 +1253,9 @@
     ]
   },
   {
-    "id": "prc-25-2",
+    "id": "prc-28-2",
     "column": "right",
-    "title": "Equation 25-2: Time to Max Thermal Power under 15,000 ft",
+    "title": "Equation 28-2: Time to Max Thermal Power under 15,000 ft",
     "equations": [
       "\\[t_{max} \\approx 0.0417 W^{0.44} \\quad \\text{[s]}\\]"
     ],
@@ -993,7 +1266,7 @@
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
@@ -1003,20 +1276,20 @@
     ]
   },
   {
-    "id": "prc-26-1",
+    "id": "prc-29-1",
     "column": "right",
-    "title": "Equation 26-1: Max Thermal Power above 15,000 ft",
+    "title": "Equation 29-1: Max Thermal Power above 15,000 ft",
     "equations": [
-      "\\[P_{max} = \\frac{3.56 W^{0.59}}{[\\rho(h)/\\rho_0]^{0.45}} \\quad \\text{[kt/s]}\\]"
+      "\\[P_{max} \\approx \\frac{3.56 W^{0.59}}{[\\rho(h)/\\rho_0]^{0.45}} \\quad \\text{[kT/s]}\\]"
     ],
     "variables": [
       {
         "sym": "\\(P_{max}\\)",
-        "def": "Maximum thermal power [kt/s]"
+        "def": "Maximum thermal power [kT/s]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       },
       {
         "sym": "\\(\\rho(h)\\)",
@@ -1034,11 +1307,11 @@
     ]
   },
   {
-    "id": "prc-26-2",
+    "id": "prc-29-2",
     "column": "right",
-    "title": "Equation 26-2: Time to Max Thermal Power above 15,000 ft",
+    "title": "Equation 29-2: Time to Max Thermal Power above 15,000 ft",
     "equations": [
-      "\\[t_{max} = 0.038 W^{0.44} [\\rho(h)/\\rho_0]^{0.36} \\quad \\text{[s]}\\]"
+      "\\[t_{max} \\approx 0.038 W^{0.44} \\left[\\frac{\\rho(h)}{\\rho_0}\\right]^{0.36} \\quad \\text{[s]}\\]"
     ],
     "variables": [
       {
@@ -1047,7 +1320,7 @@
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       },
       {
         "sym": "\\(\\rho(h)\\)",
@@ -1065,16 +1338,16 @@
     ]
   },
   {
-    "id": "prc-27",
+    "id": "prc-30",
     "column": "right",
-    "title": "Equation 27: Total Thermal Energy",
+    "title": "Equation 30: Total Thermal Energy",
     "equations": [
       "\\[E_{tot} = fW\\]"
     ],
     "variables": [
       {
         "sym": "\\(E_{tot}\\)",
-        "def": "Total thermal energy [kt]"
+        "def": "Total thermal energy [kT]"
       },
       {
         "sym": "\\(f\\)",
@@ -1082,7 +1355,7 @@
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
@@ -1092,114 +1365,49 @@
     ]
   },
   {
-    "id": "prc-28",
-    "column": "right",
-    "title": "Equation 28: Radiant Exposure (cm units)",
-    "equations": [
-      "\\[Q \\left[\\frac{\\text{cal}}{\\text{cm}^2}\\right] = \\frac{10^{12} f W \\tau}{4\\pi D^2[\\text{cm}]}\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(Q\\)",
-        "def": "Radiant exposure [cal/cm<sup>2</sup>]"
-      },
-      {
-        "sym": "\\(f\\)",
-        "def": "Thermal fraction of yield [-]"
-      },
-      {
-        "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
-      },
-      {
-        "sym": "\\(\\tau\\)",
-        "def": "Atmospheric transmission factor (transmittance) [-]; not the time period \\(\\tau\\) of Equation 1"
-      },
-      {
-        "sym": "\\(D\\)",
-        "def": "Distance from burst [cm]"
-      }
-    ],
-    "description": [
-      {
-        "p": "Thermal energy exposure at a given distance in units of calories per square centimeter, accounting for atmospheric transmission losses. The thermal fraction can be looked up in Glasstone Table 7.88 and the atmospheric transmission factor in figure 7.98."
-      }
-    ]
-  },
-  {
-    "id": "prc-29",
-    "column": "right",
-    "title": "Equation 29: Radiant Exposure (kilofeet)",
-    "equations": [
-      "\\[Q \\left[\\frac{\\text{cal}}{\\text{cm}^2}\\right] \\approx \\frac{85.6 f W \\tau}{D^2[\\text{kft}]}\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(Q\\)",
-        "def": "Radiant exposure [cal/cm<sup>2</sup>]"
-      },
-      {
-        "sym": "\\(f\\)",
-        "def": "Thermal fraction of yield [-]"
-      },
-      {
-        "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
-      },
-      {
-        "sym": "\\(\\tau\\)",
-        "def": "Atmospheric transmission factor (transmittance) [-]; not the time period \\(\\tau\\) of Equation 1"
-      },
-      {
-        "sym": "\\(D\\)",
-        "def": "Distance from burst [kilofeet]"
-      }
-    ],
-    "description": [
-      {
-        "p": "Simplified radiant exposure equation using distance in kilofeet (thousands of feet), convenient for practical calculations. The thermal fraction can be looked up in Glasstone Table 7.88 and the atmospheric transmission factor in figure 7.98."
-      }
-    ]
-  },
-  {
-    "id": "prc-30",
-    "column": "right",
-    "title": "Equation 30: Radiant Exposure (miles)",
-    "equations": [
-      "\\[Q \\left[\\frac{\\text{cal}}{\\text{cm}^2}\\right] \\approx \\frac{3.07 f W \\tau}{D^2[\\text{miles}]}\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(Q\\)",
-        "def": "Radiant exposure [cal/cm<sup>2</sup>]"
-      },
-      {
-        "sym": "\\(f\\)",
-        "def": "Thermal fraction of yield [-]"
-      },
-      {
-        "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
-      },
-      {
-        "sym": "\\(\\tau\\)",
-        "def": "Atmospheric transmission factor (transmittance) [-]; not the time period \\(\\tau\\) of Equation 1"
-      },
-      {
-        "sym": "\\(D\\)",
-        "def": "Distance from burst [miles]"
-      }
-    ],
-    "description": [
-      {
-        "p": "Simplified radiant exposure equation using distance in miles, most convenient for large-scale effects calculations. The thermal fraction can be looked up in Glasstone Table 7.88 and the atmospheric transmission factor in figure 7.98."
-      }
-    ]
-  },
-  {
     "id": "prc-31",
     "column": "right",
-    "title": "Equation 31: Slant Range Scaling",
+    "title": "Equation 31: Radiant Exposure",
+    "equations": [
+      "\\[Q = \\frac{10^{12} f W \\tau}{4\\pi D^2\\,[\\text{cm}]}\\]",
+      "\\[Q \\approx \\frac{85.6 f W \\tau}{D^2\\,[\\text{kft}]}\\]",
+      "\\[Q \\approx \\frac{3.07 f W \\tau}{D^2\\,[\\text{miles}]} \\quad \\left[\\text{cal/cm}^2\\right]\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(Q\\)",
+        "def": "Radiant exposure [cal/cm<sup>2</sup>]"
+      },
+      {
+        "sym": "\\(f\\)",
+        "def": "Thermal fraction of yield [-]"
+      },
+      {
+        "sym": "\\(W\\)",
+        "def": "Weapon yield [kT]"
+      },
+      {
+        "sym": "\\(\\tau\\)",
+        "def": "Atmospheric transmission factor (transmittance) [-]; not the time period \\(\\tau\\) of Equation 1"
+      },
+      {
+        "sym": "\\(D\\)",
+        "def": "Distance (slant range) from the burst, in cm, kilofeet, or miles to match the form used"
+      }
+    ],
+    "description": [
+      {
+        "p": "Thermal energy exposure at a given distance in calories per square centimeter, accounting for atmospheric transmission losses. The three forms are the same equation with the constant worked out for distance in centimeters, kilofeet (thousands of feet), or miles."
+      },
+      {
+        "p": "The thermal fraction can be looked up in Glasstone Table 7.88 and the atmospheric transmission factor in figure 7.98."
+      }
+    ]
+  },
+  {
+    "id": "prc-32",
+    "column": "right",
+    "title": "Equation 32: Slant Range Scaling",
     "equations": [
       "\\[\\frac{D}{D_1} = \\left(\\frac{W}{W_1}\\right)^{1/3}\\]",
       "\\[D = D_1 \\times W^{1/3}\\]"
@@ -1211,15 +1419,15 @@
       },
       {
         "sym": "\\(D_1\\)",
-        "def": "Reference slant range for 1 kt yield [ft]"
+        "def": "Reference slant range for 1 kT yield [ft]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       },
       {
         "sym": "\\(W_1\\)",
-        "def": "Reference yield (1 kt) [kt]"
+        "def": "Reference yield (1 kT) [kT]"
       }
     ],
     "description": [
@@ -1229,13 +1437,13 @@
     ]
   },
   {
-    "id": "prc-32",
+    "id": "prc-33",
     "column": "right",
-    "title": "Equation 32: Cube Root Scaling (Multiple Parameters)",
+    "title": "Equation 33: Cube Root Scaling (Multiple Parameters)",
     "equations": [
-      "\\[d = d_1 \\times W^{1/3}\\]",
-      "\\[t = t_1 \\times W^{1/3}\\]",
-      "\\[h = h_1 \\times W^{1/3}\\]"
+      "\\[d = d_1 W^{1/3}\\]",
+      "\\[t = t_1 W^{1/3}\\]",
+      "\\[h = h_1 W^{1/3}\\]"
     ],
     "variables": [
       {
@@ -1252,11 +1460,11 @@
       },
       {
         "sym": "\\(d_1, t_1, h_1\\)",
-        "def": "Reference values for a 1 kt yield [ft, s, ft]"
+        "def": "Reference values for a 1 kT yield [ft, s, ft]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
@@ -1266,9 +1474,9 @@
     ]
   },
   {
-    "id": "prc-33",
+    "id": "prc-34",
     "column": "right",
-    "title": "Equation 33: Altitude Scaling Factors",
+    "title": "Equation 34: Altitude Scaling Factors",
     "equations": [
       "\\[S_p = \\frac{P}{P_0}\\]",
       "\\[S_d = \\left(\\frac{P_0}{P}\\right)^{1/3}\\]",
@@ -1311,9 +1519,9 @@
     ]
   },
   {
-    "id": "prc-34",
+    "id": "prc-35",
     "column": "right",
-    "title": "Equation 34: Altitude Scaling Application",
+    "title": "Equation 35: Altitude Scaling Application",
     "equations": [
       "\\[p = p_1 S_p\\]",
       "\\[D = D_1 W^{1/3} S_d\\]",
@@ -1339,11 +1547,11 @@
       },
       {
         "sym": "\\(p_1, D_1, d_1, t_1\\)",
-        "def": "Reference values for a 1 kt burst at sea level [psi, ft, ft, s]"
+        "def": "Reference values for a 1 kT burst at sea level [psi, ft, ft, s]"
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       },
       {
         "sym": "\\(S_p, S_d, S_t\\)",
@@ -1360,9 +1568,9 @@
     ]
   },
   {
-    "id": "prc-35",
+    "id": "prc-36",
     "column": "right",
-    "title": "Equation 35: Underground Burst Scaling",
+    "title": "Equation 36: Underground Burst Scaling",
     "equations": [
       "\\[DOB_1 = \\frac{DOB}{W^{0.3}}\\]",
       "\\[R_a \\approx R_{a1} W^{0.3}\\]",
@@ -1375,7 +1583,7 @@
       },
       {
         "sym": "\\(DOB_1\\)",
-        "def": "Scaled depth of burst (equivalent depth for a 1 kt yield) [ft]"
+        "def": "Scaled depth of burst (equivalent depth for a 1 kT yield) [ft]"
       },
       {
         "sym": "\\(R_a\\)",
@@ -1395,7 +1603,7 @@
       },
       {
         "sym": "\\(W\\)",
-        "def": "Weapon yield [kt]"
+        "def": "Weapon yield [kT]"
       }
     ],
     "description": [
@@ -1405,9 +1613,9 @@
     ]
   },
   {
-    "id": "prc-36",
+    "id": "prc-37-1",
     "column": "right",
-    "title": "Equation 36: Crater Volume",
+    "title": "Equation 37-1: Crater Volume",
     "equations": [
       "\\[V = \\frac{1}{2} \\pi R_a^2 D_a\\]"
     ],
@@ -1432,31 +1640,49 @@
     ]
   },
   {
-    "id": "prc-37",
+    "id": "prc-37-2",
     "column": "right",
-    "title": "Equation 37: Additional Crater Dimensions",
+    "title": "Equation 37-2: Radius of Continuous Ejecta",
     "equations": [
-      "\\[R_{al} = 1.25 R_a\\]",
-      "\\[D_{al} = 1.25 D_a\\]",
-      "\\[H_{al} = 0.25 D_a\\]",
-      "\\[R_e = 2.15 R_a\\]"
+      "\\[R_e \\approx 2.15 R_a\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(R_e\\)",
+        "def": "Radius out to which the ejecta forms a continuous blanket [ft]"
+      },
+      {
+        "sym": "\\(R_a\\)",
+        "def": "Apparent crater radius [ft]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Material thrown out of the crater covers the ground in an unbroken layer out to about twice the apparent crater radius. Beyond that the ejecta is patchy. Equation 39 gives its thickness."
+      }
+    ]
+  },
+  {
+    "id": "prc-38",
+    "column": "right",
+    "title": "Equation 38: Crater Lip Dimensions",
+    "equations": [
+      "\\[R_{al} \\approx 1.25 R_a\\]",
+      "\\[D_{al} \\approx 1.25 D_a\\]",
+      "\\[H_{al} \\approx 0.25 D_a\\]"
     ],
     "variables": [
       {
         "sym": "\\(R_{al}\\)",
-        "def": "Apparent lip radius [ft]"
+        "def": "Radius of the apparent lip crest [ft]"
       },
       {
         "sym": "\\(D_{al}\\)",
-        "def": "Apparent lip depth [ft]"
+        "def": "Crater depth measured from the lip crest (apparent depth plus lip height) [ft]"
       },
       {
         "sym": "\\(H_{al}\\)",
-        "def": "Apparent lip height [ft]"
-      },
-      {
-        "sym": "\\(R_e\\)",
-        "def": "Ejecta radius [ft]"
+        "def": "Height of the apparent lip above the original ground surface [ft]"
       },
       {
         "sym": "\\(R_a\\)",
@@ -1469,14 +1695,45 @@
     ],
     "description": [
       {
-        "p": "Empirical relationships for additional crater features including the lip dimensions and extent of ejecta, all related to the basic crater dimensions."
+        "p": "Empirical relationships for the raised lip around the crater, all related to the basic crater dimensions. They are consistent with each other: \\(D_{al} = D_a + H_{al}\\)."
       }
     ]
   },
   {
-    "id": "prc-38-1",
-    "column": "left",
-    "title": "Equation 38: Initial Radiation Dose",
+    "id": "prc-39",
+    "column": "right",
+    "title": "Equation 39: Ejecta Thickness",
+    "equations": [
+      "\\[t_e \\approx 0.9 D_a \\left(\\frac{R_a}{R}\\right)^{3.86} \\qquad R > 1.8 R_a\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(t_e\\)",
+        "def": "Thickness of the ejecta layer [ft]; a thickness, not a time"
+      },
+      {
+        "sym": "\\(D_a\\)",
+        "def": "Apparent crater depth [ft]"
+      },
+      {
+        "sym": "\\(R_a\\)",
+        "def": "Apparent crater radius [ft]"
+      },
+      {
+        "sym": "\\(R\\)",
+        "def": "Distance from the center of the crater [ft]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Ejecta thickness falls off steeply with distance, roughly as \\(R^{-3.86}\\). The fit is only valid beyond 1.8 \\(R_a\\), outside the crater lip."
+      }
+    ]
+  },
+  {
+    "id": "prc-40-1",
+    "column": "right",
+    "title": "Equation 40-1: Initial Radiation Dose",
     "equations": [
       "\\[D = D_n + D_{\\gamma s} + D_{\\gamma f}\\]"
     ],
@@ -1505,9 +1762,9 @@
     ]
   },
   {
-    "id": "prc-38-2",
-    "column": "left",
-    "title": "Equation 38: Initial Radiation Dose Equivalent",
+    "id": "prc-40-2",
+    "column": "right",
+    "title": "Equation 40-2: Initial Radiation Dose Equivalent",
     "equations": [
       "\\[H = DQ\\]"
     ],
@@ -1532,9 +1789,9 @@
     ]
   },
   {
-    "id": "prc-39",
-    "column": "left",
-    "title": "Equation 39: Residual Radiation Decay",
+    "id": "prc-41-1",
+    "column": "right",
+    "title": "Equation 41-1: Residual Radiation Decay",
     "equations": [
       "\\[\\dot{D}_t \\approx \\dot{D}_1 t^{-1.2}\\]"
     ],
@@ -1559,9 +1816,43 @@
     ]
   },
   {
-    "id": "prc-40",
-    "column": "left",
-    "title": "Equation 40: Integrated Residual Dose",
+    "id": "prc-41-2",
+    "column": "right",
+    "title": "Equation 41-2: Fallout Arrival Time",
+    "equations": [
+      "\\[t_a \\approx \\frac{d - r_{cloud}}{v} \\quad (v \\text{ in mph})\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(t_a\\)",
+        "def": "Time for fallout to arrive at the location [hours]"
+      },
+      {
+        "sym": "\\(d\\)",
+        "def": "Downwind distance from ground zero [miles]"
+      },
+      {
+        "sym": "\\(r_{cloud}\\)",
+        "def": "Radius of the stabilized cloud [miles]"
+      },
+      {
+        "sym": "\\(v\\)",
+        "def": "Effective wind speed [mph]"
+      }
+    ],
+    "description": [
+      {
+        "p": "The leading edge of the stabilized cloud is already \\(r_{cloud}\\) downwind of ground zero, so fallout only has to travel the remaining distance at the wind speed. With distances in miles and wind in mph, \\(t_a\\) comes out in hours."
+      },
+      {
+        "p": "This \\(t_a\\) is the start time to use in the dose integral (Equation 42)."
+      }
+    ]
+  },
+  {
+    "id": "prc-42",
+    "column": "right",
+    "title": "Equation 42: Integrated Residual Dose",
     "equations": [
       "\\[D \\approx \\dot{D}_1 \\int_{t_a}^{t_b} t^{-1.2} \\, dt\\]",
       "\\[D \\approx 5\\dot{D}_1 \\left( t_a^{-0.2} - t_b^{-0.2} \\right)\\]"
@@ -1587,176 +1878,198 @@
     "description": [
       {
         "p": "Integration of the residual radiation decay law to determine total accumulated dose between two times. The factor of 5 comes from integrating t<sup>-1.2</sup>."
-      }
-    ]
-  },
-  {
-    "id": "prc-41",
-    "column": "left",
-    "title": "Equation 41: Exponential Attenuation",
-    "equations": [
-      "\\[I = I_0 e^{-\\mu x}\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(I\\)",
-        "def": "Transmitted intensity [particles/cm<sup>2</sup>&sdot;s]"
       },
       {
-        "sym": "\\(I_0\\)",
-        "def": "Initial intensity [particles/cm<sup>2</sup>&sdot;s]"
-      },
-      {
-        "sym": "\\(\\mu\\)",
-        "def": "Linear attenuation coefficient [cm<sup>-1</sup>]"
-      },
-      {
-        "sym": "\\(x\\)",
-        "def": "Material thickness [cm]"
-      }
-    ],
-    "description": [
-      {
-        "p": "Beer-Lambert law describing exponential attenuation of radiation passing through matter. Applies to uncollided (narrow beam) radiation."
-      }
-    ]
-  },
-  {
-    "id": "prc-42",
-    "column": "left",
-    "title": "Equation 42: Mass Attenuation Coefficient (Mixture)",
-    "equations": [
-      "\\[\\frac{\\mu}{\\rho} = \\sum_{i=1}^{n} \\omega_i \\left(\\frac{\\mu}{\\rho}\\right)_i \\quad \\left[\\frac{\\text{cm}^2}{\\text{g}}\\right]\\]"
-    ],
-    "variables": [
-      {
-        "sym": "\\(\\mu/\\rho\\)",
-        "def": "Mass attenuation coefficient of mixture [cm<sup>2</sup>/g]"
-      },
-      {
-        "sym": "\\(\\omega_i\\)",
-        "def": "Weight fraction of component i [-]; not the angular velocity \\(\\omega\\) of Equation 6"
-      },
-      {
-        "sym": "\\((\\mu/\\rho)_i\\)",
-        "def": "Mass attenuation coefficient of component i [cm<sup>2</sup>/g]"
-      },
-      {
-        "sym": "\\(n\\)",
-        "def": "Number of components [-]"
-      }
-    ],
-    "description": [
-      {
-        "p": "Mixture rule for calculating mass attenuation coefficients from constituent materials weighted by their mass fractions."
+        "p": "If the person stays until the fallout has fully decayed, set \\(t_b \\to \\infty\\), which gives \\(D \\approx 5\\dot{D}_1 t_a^{-0.2}\\)."
       }
     ]
   },
   {
     "id": "prc-43-1",
     "column": "left",
-    "title": "Equation 43-1: Linear Attenuation Coefficient",
+    "title": "Equation 43-1: Effective Half-Life",
     "equations": [
-      "\\[\\mu = N\\sigma\\]"
+      "\\[\\frac{1}{T_{eff}} = \\frac{1}{T_r} + \\frac{1}{T_b}\\]"
     ],
     "variables": [
       {
-        "sym": "\\(\\mu\\)",
-        "def": "Linear attenuation coefficient [cm<sup>-1</sup>]"
+        "sym": "\\(T_{eff}\\)",
+        "def": "Effective half-life of the material in the body [time]"
       },
       {
-        "sym": "\\(N\\)",
-        "def": "Number density [atoms/cm<sup>3</sup>]"
+        "sym": "\\(T_r\\)",
+        "def": "Radiological (physical) half-life [time]"
       },
       {
-        "sym": "\\(\\sigma\\)",
-        "def": "Microscopic cross section [cm<sup>2</sup>]"
+        "sym": "\\(T_b\\)",
+        "def": "Biological half-life, the time for the body to eliminate half of the material [time]"
       }
     ],
     "description": [
       {
-        "p": "Relationship between photon linear attenuation coefficient and microscopic cross sections. 1 barn = 10<sup>-24</sup> cm<sup>2</sup>."
+        "p": "A radionuclide taken into the body is removed by radioactive decay and by biological elimination at the same time. The two removal rates add, so the effective half-life is always shorter than either one. Use the same time units for all three."
       }
     ]
   },
   {
     "id": "prc-43-2",
     "column": "left",
-    "title": "Equation 43-2: Mean Free Path",
+    "title": "Equation 43-2: Fraction Remaining",
     "equations": [
-      "\\[\\lambda = \\frac{1}{\\mu}\\]"
+      "\\[f = \\left(\\frac{1}{2}\\right)^{t/T_{eff}}\\]"
     ],
     "variables": [
       {
-        "sym": "\\(\\mu\\)",
-        "def": "Linear attenuation coefficient [cm<sup>-1</sup>]"
+        "sym": "\\(f\\)",
+        "def": "Fraction of the initial internal activity remaining [-]"
       },
       {
-        "sym": "\\(\\lambda\\)",
-        "def": "Mean free path [cm]"
+        "sym": "\\(t\\)",
+        "def": "Time since intake [same units as \\(T_{eff}\\)]"
+      },
+      {
+        "sym": "\\(T_{eff}\\)",
+        "def": "Effective half-life (Equation 43-1)"
       }
     ],
     "description": [
       {
-        "p": "The definition of mean free path is the inverse of the linear attenuation coefficient."
+        "p": "The internal activity halves every effective half-life. This is equivalent to \\(f = e^{-\\lambda_{eff} t}\\) with \\(\\lambda_{eff} = \\ln 2 / T_{eff}\\)."
       }
     ]
   },
   {
-    "id": "prc-44-1",
+    "id": "prc-44",
     "column": "left",
-    "title": "Equation 44-1: Number Density",
+    "title": "Equation 44: Probability of Arrival",
     "equations": [
-      "\\[N = \\frac{\\rho N_A}{M}\\]"
+      "\\[\\text{PA} = \\text{WSR} \\times \\text{PLS} \\times \\text{PTP}\\]"
     ],
     "variables": [
       {
-        "sym": "\\(N\\)",
-        "def": "Number density [atoms/cm<sup>3</sup>]"
+        "sym": "\\(\\text{PA}\\)",
+        "def": "Probability of arrival [-]"
       },
       {
-        "sym": "\\(\\rho\\)",
-        "def": "Mass density [g/cm<sup>3</sup>]"
+        "sym": "\\(\\text{WSR}\\)",
+        "def": "Weapon system reliability [-]"
       },
       {
-        "sym": "\\(N_A\\)",
-        "def": "Avogadro's number [atoms/mol]"
+        "sym": "\\(\\text{PLS}\\)",
+        "def": "Pre-launch survivability [-]"
       },
       {
-        "sym": "\\(M\\)",
-        "def": "Atomic or molecular mass [g/mol]"
+        "sym": "\\(\\text{PTP}\\)",
+        "def": "Probability to penetrate enemy defenses [-]"
       }
     ],
     "description": [
       {
-        "p": "Calculation of number density from mass density and atomic mass."
+        "p": "The probability that a weapon survives to launch, functions as designed, and gets through defenses to the target. The three factors are treated as independent, so they multiply."
       }
     ]
   },
   {
-    "id": "prc-44-2",
+    "id": "prc-45-1",
     "column": "left",
-    "title": "Equation 44-2: Macroscopic Cross Section",
+    "title": "Equation 45-1: Probability of Damage",
     "equations": [
-      "\\[\\Sigma = N\\sigma\\]"
+      "\\[\\text{PD} = 1 - 0.5^{(\\text{RD}/\\text{CEP})^2}\\]"
     ],
     "variables": [
       {
-        "sym": "\\(\\Sigma\\)",
-        "def": "Macroscopic cross section [cm<sup>-1</sup>]"
+        "sym": "\\(\\text{PD}\\)",
+        "def": "Probability of damage, given the weapon arrives [-]"
       },
       {
-        "sym": "\\(N\\)",
-        "def": "Number density [atoms/cm<sup>3</sup>]"
+        "sym": "\\(\\text{RD}\\)",
+        "def": "Radius of damage: the distance from the burst within which the target receives the required damage [ft or m]"
       },
       {
-        "sym": "\\(\\sigma\\)",
-        "def": "Microscopic cross section [cm<sup>2</sup>]"
+        "sym": "\\(\\text{CEP}\\)",
+        "def": "Circular error probable: the radius within which half of the weapons aimed at the target will land [same units as RD]"
       }
     ],
     "description": [
       {
-        "p": "Calculation of neutron macroscopic cross section from number density and microscopic cross section."
+        "p": "Assumes the impact points follow a circular normal distribution around the aim point. When RD = CEP, PD = 0.5, which matches the definition of CEP."
+      }
+    ]
+  },
+  {
+    "id": "prc-45-2",
+    "column": "left",
+    "title": "Equation 45-2: Damage Expectancy",
+    "equations": [
+      "\\[\\text{DE} = \\text{PA} \\times \\text{PD}\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(\\text{DE}\\)",
+        "def": "Damage expectancy [-]"
+      },
+      {
+        "sym": "\\(\\text{PA}\\)",
+        "def": "Probability of arrival (Equation 44) [-]"
+      },
+      {
+        "sym": "\\(\\text{PD}\\)",
+        "def": "Probability of damage (Equation 45-1) [-]"
+      }
+    ],
+    "description": [
+      {
+        "p": "The overall probability that a single weapon achieves the required damage: it has to arrive, and then the burst has to be close enough."
+      }
+    ]
+  },
+  {
+    "id": "prc-46-1",
+    "column": "left",
+    "title": "Equation 46-1: Flash-to-Bang Distance",
+    "equations": [
+      "\\[d \\approx \\left(1{,}100\\ \\tfrac{\\text{ft}}{\\text{s}}\\right) t\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(d\\)",
+        "def": "Distance to the burst [ft]"
+      },
+      {
+        "sym": "\\(t\\)",
+        "def": "Time between seeing the flash and hearing the bang [s]"
+      }
+    ],
+    "description": [
+      {
+        "p": "The light arrives essentially instantly, while the sound travels at about 1,100 ft/s, so the delay gives the distance. Close to the burst the blast wave travels faster than sound, so the estimate is best at longer ranges."
+      }
+    ]
+  },
+  {
+    "id": "prc-46-2",
+    "column": "left",
+    "title": "Equation 46-2: Cloud Height",
+    "equations": [
+      "\\[H_{cloud} \\approx d \\tan\\theta\\]"
+    ],
+    "variables": [
+      {
+        "sym": "\\(H_{cloud}\\)",
+        "def": "Height of the cloud top above the observer [ft]"
+      },
+      {
+        "sym": "\\(d\\)",
+        "def": "Distance to the burst [ft] (Equation 46-1)"
+      },
+      {
+        "sym": "\\(\\theta\\)",
+        "def": "Elevation angle from the observer to the cloud top [degrees]"
+      }
+    ],
+    "description": [
+      {
+        "p": "Simple triangulation of the stabilized cloud height from the observer, using the distance from Equation 46-1. The cloud height can then be used to estimate the yield."
       }
     ]
   }
